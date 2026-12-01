@@ -96,6 +96,8 @@ LITELLM_FALLBACK_MODELS=openai/claude-sonnet-4-6
 
   此 fork 的「每日股票分析」工作流支持在 GitHub 运行器内执行模型。在仓库的 Actions Variables 中设置 `LITELLM_MODEL` 为 `ollama/<模型标签>`，例如 `ollama/qwen3:4b-instruct-2507-q4_K_M`。每次运行会下载模型并通过本机 CPU 推理。报告可在该次运行的 Artifacts 中下载。
 
+  使用运行器上的 Ollama 时，完整模式先分析个股，再生成大盘复盘，以免大盘行情请求占用个股的超时时间。如需在个股报告中引用当天的大盘复盘，可以设置仓库变量 `DAILY_MARKET_CONTEXT_ENABLED=true`。
+
   ```env
   LLM_CHANNELS=ollama
   LLM_OLLAMA_BASE_URL=http://127.0.0.1:11434

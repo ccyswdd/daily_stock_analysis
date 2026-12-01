@@ -2008,7 +2008,11 @@ class AkshareFetcher(BaseFetcher):
             self._enforce_rate_limit()
 
             # 使用 akshare 获取指数行情（新浪财经接口）
-            df = ak.stock_zh_index_spot_sina()
+            df = _akshare_call_with_timeout(
+                ak.stock_zh_index_spot_sina,
+                timeout=self._market_stats_call_timeout,
+                call_name="ak.stock_zh_index_spot_sina",
+            )
 
             results = []
             if df is not None and not df.empty:

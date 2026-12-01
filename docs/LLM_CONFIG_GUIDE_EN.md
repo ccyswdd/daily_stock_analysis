@@ -96,6 +96,8 @@ LITELLM_FALLBACK_MODELS=openai/claude-sonnet-4-6
 
   This fork can run the model on the GitHub runner. Set the Actions repository variable `LITELLM_MODEL` to `ollama/<model-tag>`, for example `ollama/qwen3:4b-instruct-2507-q4_K_M`. The daily analysis workflow downloads the model for each run, uses the runner's CPU for inference, and uploads reports to the run's artifacts.
 
+  With runner-hosted Ollama, full mode analyzes stocks before generating the market review so a slow index provider cannot consume the per-stock timeout. Set the repository variable `DAILY_MARKET_CONTEXT_ENABLED=true` to include the daily market context in individual stock reports.
+
   ```env
   LLM_CHANNELS=ollama
   LLM_OLLAMA_BASE_URL=http://127.0.0.1:11434

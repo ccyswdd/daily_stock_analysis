@@ -3,11 +3,25 @@
 
 import sys
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pandas as pd
 
 
 from data_provider.akshare_fetcher import AkshareFetcher
+
+
+def test_main_index_timeout_allows_next_provider(monkeypatch) -> None:
+    quotes = Mock()
+    bounded_call = Mock(side_effect=TimeoutError("sina index timeout"))
+    monkeypatch.setitem(sys.modules, "akshare", SimpleNamespace(stock_zh_index_spot_sina=quotes))
+    monkeypatch.setattr("data_provider.akshare_fetcher._akshare_call_with_timeout", bounded_call)
+    fetcher = AkshareFetcher(sleep_min=0, sleep_max=0)
+
+    assert fetcher.get_main_indices() is None
+    bounded_call.assert_called_once_with(
+        quotes, timeout=fetcher._market_stats_call_timeout, call_name="ak.stock_zh_index_spot_sina"
+    )
 
 
 def _market_frame() -> pd.DataFrame:
