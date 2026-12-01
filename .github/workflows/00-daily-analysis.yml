@@ -59,6 +59,23 @@ jobs:
       - name: 创建必要目录
         run: |
           mkdir -p data logs reports
+
+      - name: 启动运行器上的 Ollama 模型
+        if: startsWith(vars.LITELLM_MODEL, 'ollama/')
+        shell: bash
+        env:
+          MODEL_ID: ${{ vars.LITELLM_MODEL }}
+        run: |
+          docker run --detach --name dsa-ollama \
+            --publish 127.0.0.1:11434:11434 \
+            --env OLLAMA_CONTEXT_LENGTH=16384 \
+            ollama/ollama:0.13.5
+          curl --fail --silent --show-error --retry 10 --retry-connrefused \
+            http://127.0.0.1:11434/api/version
+          jq -n --arg model "${MODEL_ID#ollama/}" '{model: $model, stream: false}' |
+            curl --fail --silent --show-error --max-time 600 --json @- \
+              http://127.0.0.1:11434/api/pull |
+            jq -e '.status == "success"'
       
       - name: 执行股票分析
         env:

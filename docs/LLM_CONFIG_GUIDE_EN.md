@@ -94,6 +94,8 @@ LITELLM_FALLBACK_MODELS=openai/claude-sonnet-4-6
 
 - **Ollama (no API key required)**:
 
+  This fork can run the model on the GitHub runner. Set the Actions repository variable `LITELLM_MODEL` to `ollama/<model-tag>`, for example `ollama/qwen3:4b-instruct-2507-q4_K_M`. The daily analysis workflow downloads the model for each run, uses the runner's CPU for inference, and uploads reports to the run's artifacts.
+
   ```env
   LLM_CHANNELS=ollama
   LLM_OLLAMA_BASE_URL=http://127.0.0.1:11434
